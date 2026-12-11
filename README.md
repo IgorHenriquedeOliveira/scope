@@ -11,9 +11,7 @@ A 100% client-side, local-first web workspace that compiles raw meeting notes an
 
 [Live Demo (Zero Login)](https://igorhenriquedeoliveira.github.io/scope/) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Versao em Portugues](#versao-em-portugues)
 
-<!-- Add docs/preview.png once captured to render the hero interface preview:
 ![Scope Interface Preview](docs/preview.png)
--->
 
 ---
 
