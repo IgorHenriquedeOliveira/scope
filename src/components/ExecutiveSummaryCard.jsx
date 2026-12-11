@@ -31,7 +31,7 @@ export default function ExecutiveSummaryCard({
 
   return (
     <div className="card">
-      <div className="px-4 py-2 border-b border-border-light dark:border-border-dark flex items-center justify-between">
+      <div className="px-4 py-1.5 border-b border-border-light dark:border-border-dark flex items-center justify-between">
         <h3 className="text-[12px] font-medium text-text-primary-light dark:text-text-primary-dark">
           {t.executiveBrief}
         </h3>
@@ -50,8 +50,8 @@ export default function ExecutiveSummaryCard({
           </span>
         </button>
       </div>
-      <div className="p-3">
-        <ul className="space-y-1.5">
+      <div className="px-4 py-2.5">
+        <ul className="space-y-1">
           {items.map((item, i) => (
             <li
               key={i}

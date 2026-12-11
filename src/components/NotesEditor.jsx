@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
   ChevronDown,
   Trash2,
@@ -35,12 +35,32 @@ export default function NotesEditor({
   const [isDragging, setIsDragging] = useState(false)
   const [importNotice, setImportNotice] = useState(null)
   const [isCustomRate, setIsCustomRate] = useState(() => !RATE_OPTIONS.includes(hourlyRate))
+  const [rateMenuOpen, setRateMenuOpen] = useState(false)
 
   const participantsInputRef = useRef(null)
   const durationInputRef = useRef(null)
   const customRateInputRef = useRef(null)
+  const rateMenuRef = useRef(null)
   const fileInputRef = useRef(null)
   const dragDepthRef = useRef(0)
+
+  useEffect(() => {
+    if (!rateMenuOpen) return
+    const handleOutside = (e) => {
+      if (rateMenuRef.current && !rateMenuRef.current.contains(e.target)) {
+        setRateMenuOpen(false)
+      }
+    }
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setRateMenuOpen(false)
+    }
+    document.addEventListener('mousedown', handleOutside)
+    document.addEventListener('keydown', handleEsc)
+    return () => {
+      document.removeEventListener('mousedown', handleOutside)
+      document.removeEventListener('keydown', handleEsc)
+    }
+  }, [rateMenuOpen])
 
   const wordCount = notes.trim() ? notes.trim().split(/\s+/).length : 0
 
@@ -225,41 +245,74 @@ export default function NotesEditor({
               </button>
             </div>
           ) : (
-            <div className="relative inline-flex items-center">
-              <select
-                value={hourlyRate}
-                onChange={(e) => {
-                  if (e.target.value === 'custom') {
-                    setIsCustomRate(true)
-                    setTimeout(() => customRateInputRef.current?.focus(), 0)
-                  } else {
-                    onHourlyRateChange(parseInt(e.target.value, 10))
-                  }
-                }}
+            <div ref={rateMenuRef} className="relative inline-block">
+              <button
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={rateMenuOpen}
                 aria-label={t.hourlyRate}
-                className="scope-select bg-transparent text-[13px] font-mono font-medium tabular-nums outline-none cursor-pointer appearance-none pr-5 text-text-primary-light dark:text-text-primary-dark focus-visible:ring-1 focus-visible:ring-accent rounded"
+                onClick={() => setRateMenuOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 text-[13px] font-mono font-medium tabular-nums text-text-primary-light dark:text-text-primary-dark rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
               >
-                {RATE_OPTIONS.map((rate) => (
-                  <option
-                    key={rate}
-                    value={rate}
-                    className="bg-surface-light dark:bg-surface-dark text-text-primary-light dark:text-text-primary-dark"
-                  >
-                    {t.currency} {rate}
-                    {t.rateUnit}
-                  </option>
-                ))}
-                <option
-                  value="custom"
-                  className="bg-surface-light dark:bg-surface-dark text-text-primary-light dark:text-text-primary-dark"
+                <span>
+                  {t.currency} {hourlyRate}
+                  {t.rateUnit}
+                </span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-text-secondary-light dark:text-text-secondary-dark transition-transform ${
+                    rateMenuOpen ? 'rotate-180' : ''
+                  }`}
+                  strokeWidth={1.5}
+                />
+              </button>
+              {rateMenuOpen && (
+                <div
+                  role="listbox"
+                  aria-label={t.hourlyRate}
+                  className="absolute left-0 top-full mt-1.5 z-30 min-w-[132px] rounded-[6px] border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-lg py-1"
                 >
-                  {t.customRateOption}
-                </option>
-              </select>
-              <ChevronDown
-                className="w-3.5 h-3.5 text-text-secondary-light dark:text-text-secondary-dark pointer-events-none absolute right-0"
-                strokeWidth={1.5}
-              />
+                  {RATE_OPTIONS.map((rate) => {
+                    const selected = hourlyRate === rate
+                    return (
+                      <button
+                        key={rate}
+                        type="button"
+                        role="option"
+                        aria-selected={selected}
+                        onClick={() => {
+                          onHourlyRateChange(rate)
+                          setRateMenuOpen(false)
+                        }}
+                        className={`w-full px-3 py-1.5 text-left text-[12px] font-mono tabular-nums flex items-center justify-between transition-colors hover:bg-elevated-light dark:hover:bg-elevated-dark ${
+                          selected
+                            ? 'text-text-primary-light dark:text-text-primary-dark font-medium'
+                            : 'text-text-secondary-light dark:text-text-secondary-dark'
+                        }`}
+                      >
+                        <span>
+                          {t.currency} {rate}
+                          {t.rateUnit}
+                        </span>
+                        {selected && <Check className="w-3 h-3 text-[#10B981]" strokeWidth={2} />}
+                      </button>
+                    )
+                  })}
+                  <div className="my-1 border-t border-border-light dark:border-border-dark" />
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={false}
+                    onClick={() => {
+                      setRateMenuOpen(false)
+                      setIsCustomRate(true)
+                      setTimeout(() => customRateInputRef.current?.focus(), 0)
+                    }}
+                    className="w-full px-3 py-1.5 text-left text-[11.5px] text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark hover:bg-elevated-light dark:hover:bg-elevated-dark transition-colors"
+                  >
+                    {t.customRateOption}
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

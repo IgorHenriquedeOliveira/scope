@@ -61,7 +61,7 @@ export default function TelemetryBar({
   }
 
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-2">
       {/* Inline-Editable Meeting Title + Export Actions */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0 flex-1">
@@ -151,13 +151,13 @@ export default function TelemetryBar({
       </div>
 
       {/* Hairline-Divided 3-Column Telemetry Strip */}
-      <div className="card grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border-light dark:divide-border-dark">
+      <div className="card grid grid-cols-1 sm:grid-cols-[1.18fr_0.86fr_0.96fr] divide-y sm:divide-y-0 sm:divide-x divide-border-light dark:divide-border-dark">
         {/* Estimated Cost */}
-        <div className="px-4 py-2.5 flex flex-col justify-between gap-1">
+        <div className="px-4 py-2 flex flex-col justify-between gap-1">
           <span className="text-[11px] font-medium text-text-secondary-light dark:text-text-secondary-dark">
             {t.estimatedCost}
           </span>
-          <div className="text-[19px] font-mono font-semibold tabular-nums tracking-tight text-text-primary-light dark:text-text-primary-dark">
+          <div className="text-[18px] font-mono font-semibold tabular-nums tracking-tight text-text-primary-light dark:text-text-primary-dark">
             {t.currency}{' '}
             {telemetry.cost.toLocaleString(locale, {
               minimumFractionDigits: 2,
@@ -176,7 +176,7 @@ export default function TelemetryBar({
         {/* Execution Progress */}
         <div
           title={t.efficiencyTooltip}
-          className="px-4 py-2.5 flex flex-col justify-between gap-1"
+          className="px-4 py-2 flex flex-col justify-between gap-1"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-medium text-text-secondary-light dark:text-text-secondary-dark">
@@ -186,7 +186,7 @@ export default function TelemetryBar({
               {telemetry.completedCount}/{telemetry.totalAction} {t.tasksDone}
             </span>
           </div>
-          <div className="text-[19px] font-mono font-semibold tabular-nums tracking-tight text-text-primary-light dark:text-text-primary-dark">
+          <div className="text-[18px] font-mono font-semibold tabular-nums tracking-tight text-text-primary-light dark:text-text-primary-dark">
             {telemetry.efficiency}%
           </div>
           <div className="h-[3px] w-full rounded-full bg-border-light/80 dark:bg-[#242830] overflow-hidden mt-1">
@@ -198,7 +198,7 @@ export default function TelemetryBar({
         </div>
 
         {/* Executive Verdict */}
-        <div className="px-4 py-2.5 flex flex-col justify-between gap-1">
+        <div className="px-4 py-2 flex flex-col justify-between gap-1">
           <span className="text-[11px] font-medium text-text-secondary-light dark:text-text-secondary-dark">
             {t.verdict}
           </span>

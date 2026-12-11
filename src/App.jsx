@@ -617,7 +617,7 @@ export default function App() {
         <section
           className={`${
             isSnapshotMode ? 'w-full' : 'lg:w-[56%]'
-          } bg-background-light dark:bg-background-dark overflow-y-auto p-4 flex flex-col gap-3 relative`}
+          } bg-background-light dark:bg-background-dark overflow-y-auto p-3.5 lg:p-4 flex flex-col gap-2.5 relative`}
         >
           {loading && (
             <div className="absolute top-0 left-0 right-0 h-0.5 bg-accent/20 overflow-hidden z-20">
@@ -713,7 +713,7 @@ export default function App() {
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col gap-3 animate-scope-in">
+              <div className="flex flex-col gap-2.5 animate-scope-in">
                 <TelemetryBar
                   meetingTitle={meetingTitle}
                   onMeetingTitleChange={setMeetingTitle}
