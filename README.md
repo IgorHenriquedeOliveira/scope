@@ -1,107 +1,117 @@
 # Scope
 
-**Local-first meeting execution compiler.** Turn raw meeting notes or `.vtt`/`.srt`/`.txt` transcripts into cost telemetry, an inline-editable action plan, blind spot audits, calendar `.ics` exports, and serverless `#s=` shareable links.
+**Meeting Execution Compiler & Financial Telemetry.**
+A 100% client-side, local-first web workspace that compiles raw meeting notes and transcripts into cost telemetry, accountable action plans, blind-spot diagnostics, and zero-server shareable links.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![React 18](https://img.shields.io/badge/React-18-131518.svg)
-![Vite](https://img.shields.io/badge/Vite-4-131518.svg)
-![Local--First](https://img.shields.io/badge/Architecture-Local--First-10B981.svg)
+[![Deploy to GitHub Pages](https://github.com/IgorHenriquedeOliveira/scope/actions/workflows/deploy.yml/badge.svg)](https://github.com/IgorHenriquedeOliveira/scope/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](./LICENSE)
+![Local-First](https://img.shields.io/badge/Architecture-Local--First-111827.svg)
+![Zero Backend](https://img.shields.io/badge/Backend-Zero%20Server-111827.svg)
+![Stack](https://img.shields.io/badge/Stack-React%20%7C%20Vite%20%7C%20Tailwind-262930.svg)
+
+[Live Demo (Zero Login)](https://igorhenriquedeoliveira.github.io/scope/) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Versao em Portugues](#versao-em-portugues)
+
+<!-- Add docs/preview.png once captured to render the hero interface preview:
+![Scope Interface Preview](docs/preview.png)
+-->
 
 ---
 
-[English](#english) | [Português](#português)
+## Why Scope Is Not Another AI Wrapper
+
+Most meeting tools wrap a prompt box around a chat model and output static paragraphs that nobody tracks after the call ends. Scope separates deterministic operational metrics from language extraction and turns every call into an editable execution table.
+
+| Dimension | Generic Chat Wrapper | Scope |
+| :--- | :--- | :--- |
+| **Accountability** | Static bullet points in prose | Inline-editable table (deliverable, owner, deadline, priority, owner filter) |
+| **Meeting Cost** | Invisible | Real-time burn (`Participants x Duration x Rate` + cost/min) |
+| **Execution Health** | None | Live execution score (`%`) + verdict calibrated to call size |
+| **Blind-Spot Detection** | Rarely flagged explicitly | Dedicated risk scanner for unassigned tasks, missing deadlines, and blockers |
+| **Transcript Cleanup** | Manual copy/paste cleanup | Deterministic `.vtt`, `.srt`, and `.txt` parser (Meet, Teams, Zoom) |
+| **Follow-up Handoff** | Lock-in SaaS database or login | Stateless compressed URL (`#s=`), RFC 5545 `.ics` calendar export, and Markdown |
+| **Data Residency** | Third-party cloud storage | 100% browser memory and `localStorage`; zero backend |
 
 ---
 
-## English
+## Core Capabilities
 
-### Why Scope
+- **Instant Offline Demo (Zero API Key):** Open the workspace and compile three built-in real-world scenarios (*Engineering Daily*, *Product Sync*, *Sales Call*) in English or Portuguese with zero setup.
+- **Deterministic Financial Telemetry:** Live calculation of meeting cost, burn rate per minute, execution completion score (`0%` to `100%`), and executive traction verdict.
+- **Inline Execution Desk:** Edit any deliverable, owner, deadline (with quick presets), or priority inline, filter by owner, add or remove rows, and watch efficiency metrics recalculate live.
+- **Blind Spots & Risk Scanner:** Highlights deliverables without an assigned owner, tasks without a deadline, and critical blockers before the team leaves the call.
+- **Multi-Format Export:** One-click RFC 5545 `.ics` calendar file for pending tasks, structured Markdown for Notion/GitHub/Obsidian, email executive summary, checklist, alerts, and Snapshot Mode (`Esc` to exit) for screen capture.
+- **Stateless URL Sharing (`#s=`):** Compresses the entire compiled meeting state (notes, parameters, deliverables, completion state, and risks) into the URL hash using `lz-string` — nothing is sent to a server.
+- **Transcript File Import:** Drag & drop or upload `.vtt`, `.srt`, and `.txt` exports from Microsoft Teams, Google Meet, or Zoom to strip timestamps and subtitle indices locally.
+- **Bring Your Own Key (BYOK):** Optionally store your own free Google AI Studio key (`gemini-2.5-flash`) in `localStorage` with a built-in connection test before saving.
 
-Most meeting tools stop at static text summaries. **Scope** audits whether a meeting actually produced execution: it exposes operational cost, flags missing owners and deadlines, lets you edit and assign tasks inline, filters follow-ups per person, and exports straight into your team's workflow without a backend, account, or database.
+---
 
-### Core Capabilities
+## Architecture
 
-- **Cost & Execution Telemetry:** Live calculation of operational cost (`participants × duration × hourly rate`, plus per-minute burn rate), task completion progress (`0%` to `100%`), and an executive traction verdict (`Low Traction`, `Partial Traction`, `High Execution`).
-- **Transcript Ingestion (`.vtt`, `.srt`, `.txt`):** Drag-and-drop or file picker powered by a deterministic JavaScript parser that strips Meet/Teams/Zoom timestamps, cue numbers, and markup tags while automatically detecting unique speakers to populate participant count.
-- **Interactive Action Plan:** Inline editing for deliverables, owners, deadlines (with quick presets), and priorities; owner filter chips with targeted one-click checklist copy; manual row addition/removal.
-- **Blind Spot Sync:** Surfaces unassigned tasks, missing deadlines, and dependencies, automatically reflecting when gaps are resolved inline in the action plan.
-- **Workflow Exports:**
-  - **Calendar (`.ics`):** RFC 5545 compliant `.ics` download for all pending tasks (Google Calendar / Outlook ready).
-  - **Markdown & Email:** Clean structured Markdown for Notion/GitHub Issues/Obsidian, plus plain-text executive email formatting.
-  - **Snapshot Mode:** Collapses the editor into a clean presentation/screenshot layout.
-- **Serverless URL Sharing (`#s=`):** Compresses the entire interactive minutes state into the URL hash via `lz-string` (with automatic transcript omission guard to stay within messenger URL limits).
-- **Local History & BYOK:** Stores recent minutes in `localStorage` (`scope_history_v1`) and supports both instant offline demo scenarios (`PT` / `EN`) and custom processing directly from browser to Google Gemini (`gemini-2.5-flash`) with `AbortController` timeout/cancellation and key validation.
+Scope executes completely in the user's browser. When an API key is configured, requests go directly from the client browser to the Gemini REST endpoint without touching an intermediary server.
 
-### Architecture
-
-```text
-Browser (React + Vite + Tailwind)
-  ├── Deterministic .vtt/.srt/.txt Parser (client-side)
-  ├── Telemetry & RFC 5545 .ics Generator (client-side)
-  ├── LZ-String #s= URL State & localStorage History (zero backend)
-  └── Optional BYOK ──HTTPS POST──> Google Gemini 2.5 Flash REST API
+```mermaid
+flowchart LR
+    A["Raw Notes or Transcript (.txt / .vtt / .srt)"] --> B["Deterministic Transcript Parser"]
+    B --> C{"Processing Mode"}
+    C -- "No Key" --> D["Offline Scenario Engine (PT / EN)"]
+    C -- "BYOK" --> E["Browser -> Gemini 2.5 Flash REST"]
+    D --> F["Editable Execution State"]
+    E --> F
+    P["Participants / Duration / Rate"] --> G["Financial Telemetry & Score"]
+    F --> G
+    F --> H["Export: .ics / Markdown / Clipboard"]
+    F --> I["LZ-Compressed URL Hash (#s=)"]
 ```
 
-### Local Development & Tests
+---
+
+## Quick Start
 
 ```bash
-# Install dependencies
+git clone https://github.com/IgorHenriquedeOliveira/scope.git
+cd scope
 npm install
-
-# Run development server
 npm run dev
+```
 
-# Run unit tests (Vitest)
+Build and run unit tests:
+
+```bash
 npm test
-
-# Build for production
 npm run build
 ```
 
-### API Key (Optional)
+### Using Live Notes (Optional BYOK)
 
-Scope runs out of the box with 3 built-in offline scenarios in both Portuguese and English. To process your own notes:
-1. Generate a free API key at [Google AI Studio](https://aistudio.google.com/app/apikey).
-2. Open **API Settings** in the top bar, test your key with **Test Key**, and save it locally (`localStorage` key `scope_api_key`).
-3. Press `Ctrl + Enter` (`Cmd + Enter` on macOS) to compile.
+1. Generate a free API key in [Google AI Studio](https://aistudio.google.com/).
+2. Open **Settings** in the top-right bar of Scope.
+3. Paste your key, click **Test Key**, and save (persisted only in your browser's `localStorage`).
+4. Paste your notes or drop a `.vtt` / `.srt` transcript and press `Ctrl+Enter` (`Cmd+Enter` on macOS).
 
 ---
 
-## Português
+## Tech Stack
 
-### Por que o Scope existe
+- **UI & Build:** React 18, Vite, Tailwind CSS, Lucide React
+- **State Compression:** `lz-string` (stateless `#s=` hash serialization)
+- **Typography:** Inter & JetBrains Mono
+- **Testing:** Vitest (parser, `.ics` export, URL round-trip, and formatting tests)
+- **Hosting:** Static bundle deployed via GitHub Actions to GitHub Pages
 
-A maioria das ferramentas de ata para em um bloco estático de texto. O **Scope** audita se a reunião gerou execução real: expõe o custo operacional da call, sinaliza tarefas sem responsável ou sem prazo, permite editar e filtrar cobranças por pessoa, exporta eventos `.ics` para a agenda e gera links compartilháveis sem servidor, cadastro ou banco de dados.
+---
 
-### Funcionalidades Principais
+## Versao em Portugues
 
-- **Telemetria Financeira e de Execução:** Cálculo em tempo real do custo da reunião (`participantes × duração × valor/hora` + custo por minuto), progresso de execução (`0%` a `100%`) e veredito automático (`Baixa Tração`, `Tração Parcial`, `Alta Execução`).
-- **Importação de Transcrições (`.vtt`, `.srt`, `.txt`):** Drag & Drop ou seletor de arquivo com parser determinístico que remove timestamps, números de legenda e tags do Meet, Teams e Zoom, detectando falantes únicos para preencher **Participantes** automaticamente.
-- **Plano de Ação Interativo:** Edição inline de entregável, responsável, prazo (com atalhos rápidos) e prioridade; filtro por responsável com cópia direcionada; adição e remoção manual de itens.
-- **Sincronia com Pontos Cegos:** Lista riscos e pendências sem dono/prazo e sinaliza em tempo real quando um item é resolvido diretamente na tabela.
-- **Exportação para Fluxo de Trabalho:**
-  - **Agenda (`.ics`):** Download padrão RFC 5545 contendo todas as tarefas pendentes para Google Calendar e Outlook.
-  - **Markdown & E-mail:** Relatório completo em Markdown (Notion, GitHub, Obsidian) e corpo limpo para e-mail.
-  - **Modo Apresentação (`Snapshot`):** Recolhe o editor para leitura executiva e prints limpos.
-- **Compartilhamento Sem Servidor (`#s=`):** Comprime o estado interativo da ata na própria hash da URL via `lz-string` (com limite seguro de tamanho para mensageiros).
-- **Histórico Local & BYOK:** Salva atas recentes no `localStorage` (`scope_history_v1`), funciona sem API Key nos cenários offline (`PT` / `EN`) e suporta notas reais via chave gratuita do Google Gemini (`gemini-2.5-flash`) com validação de chave, timeout e cancelamento (`AbortController`).
+O **Scope** e um compilador de execucao e telemetria de reunioes **100% Local-First** (sem backend, sem login e sem envio de dados para servidores proprios).
 
-### Desenvolvimento Local e Testes
+- **Teste imediato sem API Key:** Explore os cenarios reais (*Daily Engenharia*, *Alinhamento Produto*, *Call Comercial*) em PT ou EN direto no navegador: [igorhenriquedeoliveira.github.io/scope](https://igorhenriquedeoliveira.github.io/scope/)
+- **Raio-X financeiro e tracao:** Calcula custo estimado (`Participantes x Duracao x Valor/hora`), taxa de queima por minuto, score de execucao e veredito automatico.
+- **Mesa de execucao editavel:** Edite tarefas, responsaveis, prazos e prioridades inline, filtre por dono e exporte em `.ics` (calendario), Markdown ou link sem servidor (`#s=`).
+- **Sua propria chave (BYOK):** Conecte sua chave gratuita do Google AI Studio (`gemini-2.5-flash`) salva apenas no `localStorage` do seu navegador para compilar notas reais ou transcricoes `.vtt` / `.srt` / `.txt`.
 
-```bash
-# Instalar dependências
-npm install
+---
 
-# Rodar servidor de desenvolvimento
-npm run dev
+## License
 
-# Rodar testes unitários (Vitest)
-npm test
-
-# Gerar build de produção
-npm run build
-```
-
-### Licença
-
-Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais detalhes.
+Released under the [MIT License](./LICENSE).

@@ -148,7 +148,7 @@ export default function ActionItemsList({
   return (
     <div className="card">
       {/* Header */}
-      <div className="px-4 py-2.5 border-b border-border-light dark:border-border-dark flex flex-wrap items-center justify-between gap-2">
+      <div className="px-4 py-2 border-b border-border-light dark:border-border-dark flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <h3 className="text-[12px] font-medium text-text-primary-light dark:text-text-primary-dark">
             {t.actionItems}
@@ -196,7 +196,7 @@ export default function ActionItemsList({
 
       {/* Owner Filter Strip */}
       {items.length > 0 && ownerGroups.length > 0 && (
-        <div className="px-4 py-2 border-b border-border-light dark:border-border-dark flex flex-wrap items-center gap-1 bg-background-light/30 dark:bg-background-dark/20">
+        <div className="px-4 py-1.5 border-b border-border-light dark:border-border-dark flex flex-wrap items-center gap-1 bg-background-light/30 dark:bg-background-dark/20">
           <button
             type="button"
             onClick={() => onOwnerFilterChange(null)}
@@ -237,12 +237,12 @@ export default function ActionItemsList({
         <table className="w-full text-left text-[13px] border-collapse">
           <thead>
             <tr className="bg-background-light/50 dark:bg-background-dark/30 text-text-secondary-light dark:text-text-secondary-dark text-[11px] font-medium border-b border-border-light dark:border-border-dark">
-              <th className="px-4 py-2 w-9"></th>
-              <th className="px-3 py-2 font-medium">{t.task}</th>
-              <th className="px-3 py-2 font-medium">{t.owner}</th>
-              <th className="px-3 py-2 font-medium">{t.deadline}</th>
-              <th className="px-3 py-2 font-medium">{t.priority}</th>
-              <th className="px-3 py-2 w-9 text-right">
+              <th className="px-4 py-1.5 w-9"></th>
+              <th className="px-3 py-1.5 font-medium">{t.task}</th>
+              <th className="px-3 py-1.5 font-medium">{t.owner}</th>
+              <th className="px-3 py-1.5 font-medium">{t.deadline}</th>
+              <th className="px-3 py-1.5 font-medium">{t.priority}</th>
+              <th className="px-3 py-1.5 w-9 text-right">
                 <span className="sr-only">{t.actionsCol}</span>
               </th>
             </tr>
@@ -272,7 +272,7 @@ export default function ActionItemsList({
                     isChecked ? 'opacity-75' : ''
                   }`}
                 >
-                  <td className="px-4 py-2.5 align-middle">
+                  <td className="px-4 py-2 align-middle">
                     <button
                       type="button"
                       onClick={() => onToggleCheck(item.id)}
@@ -289,7 +289,7 @@ export default function ActionItemsList({
                   </td>
 
                   {/* Task */}
-                  <td className="px-3 py-2.5 font-normal leading-snug min-w-[200px]">
+                  <td className="px-3 py-2 font-normal leading-snug min-w-[200px]">
                     {isEditingTask ? (
                       <input
                         ref={inputRef}
@@ -318,7 +318,7 @@ export default function ActionItemsList({
                   </td>
 
                   {/* Owner */}
-                  <td className="px-3 py-2.5 whitespace-nowrap">
+                  <td className="px-3 py-2 whitespace-nowrap">
                     {isEditingOwner ? (
                       <input
                         ref={inputRef}
@@ -347,7 +347,7 @@ export default function ActionItemsList({
                   </td>
 
                   {/* Deadline + Quick Presets */}
-                  <td className="px-3 py-2.5 font-mono text-[11.5px] whitespace-nowrap relative">
+                  <td className="px-3 py-2 font-mono text-[11.5px] whitespace-nowrap relative">
                     {isEditingDeadline ? (
                       <div className="flex flex-col gap-1">
                         <input
@@ -395,7 +395,7 @@ export default function ActionItemsList({
                   </td>
 
                   {/* Priority */}
-                  <td className="px-3 py-2.5 whitespace-nowrap">
+                  <td className="px-3 py-2 whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => cyclePriority(item.id, item.priority)}
@@ -424,7 +424,7 @@ export default function ActionItemsList({
                   </td>
 
                   {/* Remove Row */}
-                  <td className="px-3 py-2.5 text-right whitespace-nowrap">
+                  <td className="px-3 py-2 text-right whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => onRemoveItem(item.id)}

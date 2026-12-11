@@ -47,6 +47,17 @@
   input[type='number'] {
     -moz-appearance: textfield;
   }
+
+  select.scope-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+  }
+
+  select.scope-select::-ms-expand {
+    display: none;
+  }
 }
 
 @layer components {

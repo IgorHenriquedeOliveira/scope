@@ -99,7 +99,7 @@ export default function Header({
           onClick={onToggleTheme}
           title={isDark ? t.themeLightTooltip : t.themeDarkTooltip}
           aria-label={isDark ? t.themeLightTooltip : t.themeDarkTooltip}
-          className="p-1.5 text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark hover:bg-elevated-light dark:hover:bg-elevated-dark rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="p-1.5 text-text-primary-light/70 dark:text-text-primary-dark/75 hover:text-text-primary-light dark:hover:text-text-primary-dark hover:bg-elevated-light dark:hover:bg-elevated-dark rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           {isDark ? (
             <Sun className="w-3.5 h-3.5" strokeWidth={1.5} />

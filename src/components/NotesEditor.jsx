@@ -237,7 +237,7 @@ export default function NotesEditor({
                   }
                 }}
                 aria-label={t.hourlyRate}
-                className="bg-transparent text-[13px] font-mono font-medium tabular-nums outline-none cursor-pointer appearance-none pr-5 text-text-primary-light dark:text-text-primary-dark focus-visible:ring-1 focus-visible:ring-accent rounded"
+                className="scope-select bg-transparent text-[13px] font-mono font-medium tabular-nums outline-none cursor-pointer appearance-none pr-5 text-text-primary-light dark:text-text-primary-dark focus-visible:ring-1 focus-visible:ring-accent rounded"
               >
                 {RATE_OPTIONS.map((rate) => (
                   <option
@@ -266,8 +266,8 @@ export default function NotesEditor({
       </div>
 
       {/* Scenarios + Import Transcript Bar */}
-      <div className="px-4 py-2.5 border-b border-border-light dark:border-border-dark flex flex-wrap items-center justify-between gap-2 bg-background-light/40 dark:bg-background-dark/30">
-        <div className="flex flex-wrap items-center gap-1">
+      <div className="px-4 py-2 border-b border-border-light dark:border-border-dark flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 bg-background-light/40 dark:bg-background-dark/30">
+        <div className="flex flex-wrap items-center gap-1 min-w-0">
           {scenarios.map((s) => {
             const isSelected = notes.trim() === s.notes.trim()
             return (
@@ -275,7 +275,7 @@ export default function NotesEditor({
                 key={s.id}
                 type="button"
                 onClick={() => onLoadPreset(s)}
-                className={`px-2 py-1 text-[11.5px] rounded-[5px] transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`px-2 py-1 text-[11px] rounded-[5px] transition-colors font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isSelected
                     ? 'bg-elevated-light dark:bg-elevated-dark text-text-primary-light dark:text-text-primary-dark border border-border-light dark:border-border-dark'
                     : 'text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark hover:bg-elevated-light/60 dark:hover:bg-elevated-dark/60 border border-transparent'
@@ -287,7 +287,7 @@ export default function NotesEditor({
           })}
         </div>
 
-        <div>
+        <div className="shrink-0">
           <input
             ref={fileInputRef}
             type="file"
@@ -303,7 +303,7 @@ export default function NotesEditor({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             title={t.importTranscriptTooltip}
-            className="btn-secondary py-1 px-2 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="btn-secondary py-1 px-2 text-[11px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Upload className="w-3 h-3" strokeWidth={1.5} />
             <span>{t.importTranscript}</span>
