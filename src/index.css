@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --surface: 0 0% 100%;
+    --border: 220 13% 91%;
+    --text-primary: 222 47% 11%;
+    --text-secondary: 215 16% 47%;
+  }
+
+  .dark {
+    --background: 225 7% 6%;
+    --surface: 216 11% 9%;
+    --border: 225 12% 17%;
+    --text-primary: 210 20% 96%;
+    --text-secondary: 220 9% 60%;
+  }
+
+  body {
+    @apply font-sans;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-light dark:bg-border-dark/80 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-secondary-light/40 dark:bg-border-dark;
+  }
+
+  /* Hide native number input spinners for crisp telemetry inputs */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-3.5 py-2 rounded-[6px] text-[12.5px] font-medium transition-all duration-150 flex items-center justify-center gap-2;
+    @apply bg-[#111827] text-white dark:bg-[#F3F4F6] dark:text-[#0C0D0F];
+    @apply hover:opacity-90 active:scale-[0.995] disabled:opacity-35 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply px-2.5 py-1 rounded-[5px] text-[11.5px] font-medium transition-colors duration-150 flex items-center justify-center gap-1.5;
+    @apply bg-transparent border border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark;
+    @apply hover:text-text-primary-light dark:hover:text-text-primary-dark hover:bg-elevated-light/70 dark:hover:bg-elevated-dark;
+  }
+
+  .card {
+    @apply bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-[6px] overflow-hidden;
+  }
+}
+
+@keyframes scope-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-scope-in {
+  animation: scope-fade-in 0.2s ease-out both;
+}
+
+@keyframes scope-loading-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.animate-scope-loading {
+  animation: scope-loading-bar 1.4s infinite linear;
+}
