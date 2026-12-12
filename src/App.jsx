@@ -3,6 +3,7 @@ import { AlertCircle, RotateCcw, X } from 'lucide-react'
 import { demoScenarios } from './data/demoScenarios'
 import { processNotes } from './services/processorService'
 import { TRANSLATIONS } from './i18n/translations'
+import { parseNotesLocally } from './utils/localNotesParser'
 import {
   calculateTelemetry,
   createStableItemId,
@@ -37,8 +38,20 @@ import HistoryDrawer from './components/HistoryDrawer'
 
 const STORAGE_KEY = 'scope_api_key'
 
+function detectInitialLang() {
+  if (typeof window === 'undefined') return 'pt'
+  try {
+    const queryLang = new URLSearchParams(window.location.search).get('lang')
+    if (queryLang === 'pt' || queryLang === 'en') return queryLang
+  } catch {
+    // Ignore URL search parsing errors
+  }
+  const browserLang = typeof navigator !== 'undefined' ? navigator.language || '' : ''
+  return /^pt/i.test(browserLang) ? 'pt' : 'en'
+}
+
 export default function App() {
-  const [lang, setLang] = useState('pt')
+  const [lang, setLang] = useState(() => detectInitialLang())
   const [isDark, setIsDark] = useState(true)
   const [notes, setNotes] = useState('')
   const [meetingTitle, setMeetingTitle] = useState('')
@@ -52,6 +65,7 @@ export default function App() {
   const [isSnapshotMode, setIsSnapshotMode] = useState(false)
   const [copiedType, setCopiedType] = useState(null)
   const [shareNotice, setShareNotice] = useState(null)
+  const [localNotice, setLocalNotice] = useState(false)
   const [errorMsg, setErrorMsg] = useState(null)
 
   // Telemetry state
@@ -109,6 +123,7 @@ export default function App() {
     setActiveOwnerFilter(null)
     setActiveHistoryId(null)
     setIsSharedView(true)
+    setLocalNotice(false)
     setErrorMsg(null)
   }, [cancelInFlightRequest])
 
@@ -126,8 +141,9 @@ export default function App() {
     const shared = decodeShareHash(window.location.hash)
     if (shared) {
       hydrateFromHash()
-    } else if (initialHistory.length === 0) {
-      const defaultScenario = demoScenarios.pt[0]
+    } else {
+      const bootLang = detectInitialLang()
+      const defaultScenario = demoScenarios[bootLang][0]
       if (defaultScenario) {
         setActiveScenarioId(defaultScenario.id)
         setNotes(defaultScenario.notes)
@@ -227,6 +243,7 @@ export default function App() {
     cancelInFlightRequest()
     setErrorMsg(null)
     setShareNotice(null)
+    setLocalNotice(false)
     setIsSharedView(false)
     setCheckedItems({})
     setActiveOwnerFilter(null)
@@ -246,12 +263,24 @@ export default function App() {
         setResult(normalizedOutput)
         setActiveHistoryId(newHistoryId)
         setLoading(false)
-      }, 380)
+      }, 320)
       return
     }
 
     if (!apiKey.trim()) {
-      setIsModalOpen(true)
+      setLoading(true)
+      setLoadingStage(1)
+      setActiveScenarioId(null)
+      const newHistoryId = createStableItemId('hist')
+      setTimeout(() => {
+        const parsedOutput = parseNotesLocally(notes, lang)
+        const inferred = inferMeetingTitle(notes, TRANSLATIONS[lang].untitledMeeting)
+        setMeetingTitle(inferred)
+        setResult(parsedOutput)
+        setActiveHistoryId(newHistoryId)
+        setLocalNotice(true)
+        setLoading(false)
+      }, 220)
       return
     }
 
@@ -414,6 +443,7 @@ export default function App() {
     setIsSharedView(false)
     setErrorMsg(null)
     setShareNotice(null)
+    setLocalNotice(false)
     setActiveOwnerFilter(null)
     setActiveScenarioId(scenario.id)
     setNotes(scenario.notes)
@@ -438,6 +468,7 @@ export default function App() {
     setActiveHistoryId(null)
     setErrorMsg(null)
     setShareNotice(null)
+    setLocalNotice(false)
   }
 
   const toggleCheck = (itemId) => {
@@ -528,6 +559,7 @@ export default function App() {
     setIsSharedView(false)
     setErrorMsg(null)
     setShareNotice(null)
+    setLocalNotice(false)
     setActiveOwnerFilter(null)
     setLang(entry.lang === 'en' ? 'en' : 'pt')
     setMeetingTitle(entry.title || '')
@@ -565,6 +597,7 @@ export default function App() {
     localStorage.setItem(STORAGE_KEY, trimmed)
     setApiKey(trimmed)
     setHasSavedKey(true)
+    setLocalNotice(false)
     setErrorMsg(null)
     setIsModalOpen(false)
   }
@@ -668,6 +701,29 @@ export default function App() {
                 >
                   <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
+              </div>
+            )}
+
+            {localNotice && !errorMsg && (
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark px-3.5 py-2 rounded-[6px] text-[11.5px] text-text-secondary-light dark:text-text-secondary-dark animate-scope-in">
+                <span>{t.localCompileNotice}</span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(true)}
+                    className="text-[11px] font-medium text-text-primary-light dark:text-text-primary-dark underline underline-offset-2 hover:opacity-80 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    {t.localCompileAction}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLocalNotice(false)}
+                    aria-label={t.closeLabel}
+                    className="p-0.5 hover:text-text-primary-light dark:hover:text-text-primary-dark rounded"
+                  >
+                    <X className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  </button>
+                </div>
               </div>
             )}
 

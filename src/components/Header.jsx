@@ -116,7 +116,9 @@ export default function Header({
         >
           <span
             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-              hasSavedKey ? 'bg-[#10B981]' : 'bg-[#F59E0B]'
+              hasSavedKey
+                ? 'bg-[#10B981]'
+                : 'bg-text-secondary-light/50 dark:bg-text-secondary-dark/50'
             }`}
           />
           <span>{t.apiKeySettings}</span>

@@ -64,8 +64,11 @@ export const TRANSLATIONS = {
       'Cole aqui notas brutas, transcrições do Meet/Teams ou arraste um arquivo .vtt/.txt para compilar custo, plano de ação e riscos...',
     emptyStateTitle: 'Pronto para compilar uma reunião',
     emptyState:
-      'Escolha um cenário acima, arraste uma transcrição (.vtt / .srt / .txt) ou cole suas notas para gerar custo, plano de ação e pontos cegos.',
+      'Escolha um cenário abaixo (ou à esquerda), arraste uma transcrição (.vtt / .srt / .txt) ou cole suas notas para gerar custo, plano de ação e pontos cegos.',
     emptyQuickLabel: 'Testar agora:',
+    localCompileNotice:
+      'Compilado localmente via parser determinístico. Conecte uma chave gratuita do Gemini para extração semântica avançada.',
+    localCompileAction: 'Conectar Gemini (BYOK)',
     task: 'Entregável',
     owner: 'Responsável',
     deadline: 'Prazo',
@@ -209,8 +212,11 @@ export const TRANSLATIONS = {
       'Paste raw notes, Meet/Teams transcripts, or drop a .vtt/.txt file here to compile cost telemetry, action plan, and risks...',
     emptyStateTitle: 'Ready to compile a meeting',
     emptyState:
-      'Pick a scenario on the left, drop a transcript (.vtt / .srt / .txt), or paste your notes to compile cost, action plan, and blind spots.',
+      'Pick a scenario below (or on the left), drop a transcript (.vtt / .srt / .txt), or paste your notes to compile cost, action plan, and blind spots.',
     emptyQuickLabel: 'Quick start:',
+    localCompileNotice:
+      'Compiled locally with the deterministic parser. Connect a free Gemini key anytime for deeper semantic extraction.',
+    localCompileAction: 'Connect Gemini (BYOK)',
     task: 'Deliverable',
     owner: 'Owner',
     deadline: 'Deadline',
