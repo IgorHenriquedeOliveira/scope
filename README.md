@@ -11,7 +11,14 @@ A 100% client-side, local-first web workspace that compiles raw meeting notes an
 
 [Live Demo (Zero Login)](https://igorhenriquedeoliveira.github.io/scope/) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Versao em Portugues](#versao-em-portugues)
 
+![Scope Workflow Demo](docs/demo.gif)
+
+<details>
+<summary>Static Interface Snapshot (1280x800 Dark Mode)</summary>
+
 ![Scope Interface Preview](docs/preview.png)
+
+</details>
 
 ---
 
@@ -33,7 +40,7 @@ Most meeting tools wrap a prompt box around a chat model and output static parag
 
 ## Core Capabilities
 
-- **Instant Offline Demo (Zero API Key):** Open the workspace and compile three built-in real-world scenarios (*Engineering Daily*, *Product Sync*, *Sales Call*) in English or Portuguese with zero setup.
+- **Zero-Key Offline & Local Heuristic Engine:** Open the workspace with three built-in scenarios (*Engineering Daily*, *Product Sync*, *Sales Call*) or paste any raw meeting notes to compile owners, deadlines, blockers, and blind spots locally with zero API key required.
 - **Deterministic Financial Telemetry:** Live calculation of meeting cost, burn rate per minute, execution completion score (`0%` to `100%`), and executive traction verdict.
 - **Inline Execution Desk:** Edit any deliverable, owner, deadline (with quick presets), or priority inline, filter by owner, add or remove rows, and watch efficiency metrics recalculate live.
 - **Blind Spots & Risk Scanner:** Highlights deliverables without an assigned owner, tasks without a deadline, and critical blockers before the team leaves the call.
@@ -52,7 +59,7 @@ Scope executes completely in the user's browser. When an API key is configured, 
 flowchart LR
     A["Raw Notes or Transcript (.txt / .vtt / .srt)"] --> B["Deterministic Transcript Parser"]
     B --> C{"Processing Mode"}
-    C -- "No Key" --> D["Offline Scenario Engine (PT / EN)"]
+    C -- "No Key" --> D["Offline Demos & Local Heuristic Parser"]
     C -- "BYOK" --> E["Browser -> Gemini 2.5 Flash REST"]
     D --> F["Editable Execution State"]
     E --> F
